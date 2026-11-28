@@ -681,7 +681,7 @@ impl Renderer {
             &crate::header::Header {
                 left: 32.0,
                 center: 480.0,
-                cy: cy,
+                cy,
                 compact: false,
                 device: self.title,
                 app: "LED",
@@ -1272,8 +1272,8 @@ mod tests {
         let tx = PX0 + PW - 44.0;
         assert!(near(at(&r, tx + 4.0, cy), TRACK_ON, 4));
         let seg_y = g.segs[0].y + 18.0;
-        for i in 0..9 {
-            let c = at(&r, g.segs[i].x + g.segs[i].w / 2.0, seg_y);
+        for (i, seg) in g.segs.iter().enumerate().take(9) {
+            let c = at(&r, seg.x + seg.w / 2.0, seg_y);
             let want = if i < 7 { ACCENT_DEFAULT } else { SEG_OFF };
             assert!(near(c, want, 3), "seg {i}: {c:?}");
         }

@@ -21,8 +21,9 @@ fn openpty() -> (File, PathBuf, File) {
             &mut m,
             &mut s,
             name.as_mut_ptr(),
-            std::ptr::null(),
-            std::ptr::null(),
+            // null_mut vale nos dois: no Linux o parametro e *const, no macOS e *mut
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
         )
     };
     assert_eq!(rc, 0, "openpty falhou");
